@@ -53,10 +53,12 @@ https://idusha.com/matchcut
 | :--- | :--- | :--- | :--- | :--- |
 | `keyword` | string | Up to `24` chars (URL-encoded) | `Idusha Manaka` | Target word or phrase locked at canvas center. |
 | `aspect` | string | `9:16`, `4:5`, `16:9`, `1:1` | `9:16` | Output aspect ratio (`720x1280`, `720x900`, `1280x720`, `900x900`). |
-| `fps` | integer | `4` to `16` | `10` | Playback and export cut speed in frames per second. |
-| `duration` | integer | `2` to `10` | `4` | Exported video duration in seconds. |
+| `fps` | integer | `1` to `30` | `10` | Playback and export cut speed in frames per second. |
+| `duration` | integer | `1` to `60` | `4` | Exported video duration in seconds. |
+| `frame` | integer | `0` to `9999` | `0` | Starting frame seed index. |
 | `highlight` | string | 6-digit hex without `#` (e.g. `FDE047`, `FB923C`, `F87171`, `67E8F9`) or `none` | `FDE047` | Marker highlight color behind the target keyword. |
 | `font` | string | `auto`, `serif`, `sans`, `mono` | `auto` | Font family mode across cuts (`auto` cycles editorial fonts per frame). |
+| `framing` | string | `macro`, `cutout` | `macro` | `macro` = close-up crop where blurred text overflows frame edges; `cutout` = framed sheet with torn edges and shadow. |
 
 #### Paper & Shadow
 
@@ -78,7 +80,7 @@ https://idusha.com/matchcut
 | Parameter | Type | Allowed Values / Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `blurType` | string | `vertical`, `radial` | `vertical` | Depth-of-field focus mask shape. |
-| `blurIntensity` | integer | `0` to `100` | `55` | Blur radius (`0` = sharp everywhere, `100` = heavy macro blur). |
+| `blurIntensity` | integer | `0` to `100` | `42` | Blur radius (`0` = sharp everywhere, `100` = heavy macro blur). |
 | `chromatic` | boolean | `0` or `1` | `0` | Enables subtle RGB chromatic aberration on lens edges. |
 | `vignette` | integer | `0` to `100` | `25` | Edge darkening vignette strength. |
 | `jitter` | boolean | `0` or `1` | `1` | Enables slight per-frame rotation and zoom variation. |
@@ -93,6 +95,7 @@ https://idusha.com/matchcut
 | `theme` | string | `light`, `dark` | `dark` | Studio UI theme (`light` = Cream Neo-Brutalist, `dark` = Charcoal Neo-Brutalist). |
 | `autoplay` | boolean | `0` or `1` | `1` | Starts playback automatically on page load. |
 | `embed` | boolean | `0` or `1` | `0` | Hides the header and control panel to show only the live preview and export bar. |
+| `autoExport` | boolean | `0` or `1` | `0` | Automatically starts exporting and downloading the video when the page loads. |
 
 ---
 
@@ -136,7 +139,7 @@ GET https://idusha.com/api/matchcut.json
 
 1. Always URL-encode `keyword` (e.g. spaces as `%20`). Keep it at `24` characters or fewer.
 2. Pass `highlight` as a 6-character uppercase hex string **without** `#` (e.g. `FDE047`), or `none` to disable the marker.
-3. Clamp all numeric sliders to their documented `min`/`max` bounds (`paperSize` is `20..100`; `fps` is `4..16`; `duration` is `2..10`; all other sliders are `0..100`).
+3. Clamp all numeric sliders to their documented `min`/`max` bounds (`paperSize` is `20..100`; `fps` is `1..30`; `duration` is `1..60`; `frame` is `0..9999`; all other sliders are `0..100`).
 4. Use `embed=1` when linking inside an `<iframe>` or minimal preview card.
 
 ---
