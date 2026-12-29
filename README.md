@@ -11,7 +11,7 @@
 
 <p>
   <a href="https://matchcut.idusha.com/"><img src="https://img.shields.io/badge/Launch_Studio-matchcut.idusha.com-EA580C?style=for-the-badge" alt="Launch MatchCut Studio" /></a>
-  <a href="https://idusha.com/api/matchcut.json"><img src="https://img.shields.io/badge/Schema-JSON_API-181615?style=for-the-badge" alt="JSON Parameter Schema" /></a>
+  <a href="https://matchcut.idusha.com/api/matchcut.json"><img src="https://img.shields.io/badge/Schema-JSON_API-181615?style=for-the-badge" alt="JSON Parameter Schema" /></a>
   <img src="https://img.shields.io/badge/Export-MP4_%26_WebM-181615?style=for-the-badge" alt="Export MP4 and WebM" />
   <img src="https://img.shields.io/badge/Sign--In-None-181615?style=for-the-badge" alt="No Sign-In Required" />
 </p>
@@ -29,7 +29,7 @@
 
 ---
 
-> **Official Documentation Repository:** This repository contains the public documentation and URL Parameter API reference for MatchCut. Try the live tool at **[matchcut.idusha.com](https://matchcut.idusha.com/)** or **[idusha.com/matchcut](https://idusha.com/matchcut)**.
+> **Official Documentation Repository:** This repository contains the public documentation and URL Parameter API reference for MatchCut. Try the live tool at **[https://matchcut.idusha.com/](https://matchcut.idusha.com/)**.
 
 ## Quick Start
 
@@ -75,17 +75,16 @@ flowchart LR
 
 ## URL Parameter API
 
-Edit query parameters directly on either endpoint to configure, share, embed, or auto-export any clip:
+Edit query parameters directly on the live endpoint to configure, share, embed, or auto-export any clip:
 
 ```text
 https://matchcut.idusha.com/
-https://idusha.com/matchcut
 ```
 
 Machine-readable JSON schema:
 
 ```text
-https://idusha.com/api/matchcut.json
+https://matchcut.idusha.com/api/matchcut.json
 ```
 
 ### Core & Output
