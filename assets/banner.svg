@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="MatchCut - Paper Text Match Cut Video Generator">
+  <rect width="1200" height="320" fill="#F5F0E6"/>
+  <!-- Hard offset Neo-Brutalist shadow -->
+  <rect x="44" y="40" width="1120" height="248" fill="#181615"/>
+  <!-- Main card -->
+  <rect x="36" y="32" width="1120" height="248" fill="#FFFDF9" stroke="#181615" stroke-width="4"/>
+
+  <!-- Subtle background editorial lines -->
+  <g fill="#181615" fill-opacity="0.10" font-family="Georgia, 'Times New Roman', serif" font-size="22">
+    <text x="72" y="84">Researchers and local observers have examined how printed editions preserve subtle context across generations.</text>
+    <text x="72" y="122">Across regional archives, writers trace how small details connect broader narratives without losing meaning.</text>
+    <text x="72" y="216">Public gatherings have compared findings from different regions, noting that careful layout shapes attention.</text>
+    <text x="72" y="252">Independent editors stressed the value of pacing, texture, and clarity in every single frame cut.</text>
+  </g>
+
+  <!-- Highlight marker band -->
+  <rect x="348" y="126" width="504" height="68" fill="#FDE047" stroke="#181615" stroke-width="3"/>
+
+  <!-- Center-locked keyword -->
+  <text x="596" y="172" text-anchor="middle" fill="#181615" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="52" font-weight="800" letter-spacing="4">MATCHCUT</text>
+
+  <!-- Top-left pill -->
+  <rect x="64" y="48" width="168" height="28" fill="#EA580C" stroke="#181615" stroke-width="2.5"/>
+  <text x="148" y="67" text-anchor="middle" fill="#FFFDF9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.5">URL API &amp; DOCS</text>
+
+  <!-- Top-right domain -->
+  <text x="1126" y="68" text-anchor="end" fill="#6B655E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">matchcut.idusha.com</text>
+
+  <!-- Bottom subtitle bar -->
+  <text x="596" y="232" text-anchor="middle" fill="#181615" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600">Paper Text Match Cut Video Generator  /  MP4 &amp; WebM  /  100% Client-Side</text>
+</svg>

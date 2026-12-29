@@ -1,81 +1,88 @@
-# MatchCut
+<div align="center">
 
-**Free Paper Text Match Cut Video Generator & URL Parameter API**
+<img src="./assets/banner.svg" alt="MatchCut - Paper Text Match Cut Video Generator" width="100%" />
 
-[![Live App](https://img.shields.io/badge/Live_App-matchcut.idusha.com-EA580C?style=flat-square)](https://matchcut.idusha.com/)
-[![Export](https://img.shields.io/badge/Export-MP4_%26_WebM-181615?style=flat-square)](#browser-compatibility--export-formats)
-[![Sign-In](https://img.shields.io/badge/Sign--In-Not_Required-181615?style=flat-square)](#frequently-asked-questions)
-[![Processing](https://img.shields.io/badge/Rendering-100%25_Client--Side-181615?style=flat-square)](#how-it-works)
-[![API Schema](https://img.shields.io/badge/URL_API-JSON_Schema-181615?style=flat-square)](https://idusha.com/api/matchcut.json)
+<br />
 
-MatchCut is a free, browser-based **Paper Text Match Cut video generator** created by **Idusha Manaka** in **Sri Lanka**. It locks any target word or phrase at the exact center of the frame while rapidly cycling through crumpled paper surfaces, editorial typography, depth-of-field blur, and frame-synced sound effects. Everything renders locally in your browser and exports directly to **MP4** (or **WebM** fallback) with no account, watermark, or server upload.
+<p>
+  <strong>Free browser-based Paper Text Match Cut video generator &amp; URL Parameter API.</strong><br />
+  Built by <a href="https://idusha.com">Idusha Manaka</a> in Sri Lanka.
+</p>
 
-- **Launch Studio:** [https://matchcut.idusha.com/](https://matchcut.idusha.com/)
-- **Alternate URL:** [https://idusha.com/matchcut](https://idusha.com/matchcut)
-- **JSON Parameter Schema:** [https://idusha.com/api/matchcut.json](https://idusha.com/api/matchcut.json)
-- **Creator Website:** [https://idusha.com](https://idusha.com)
+<p>
+  <a href="https://matchcut.idusha.com/"><img src="https://img.shields.io/badge/Launch_Studio-matchcut.idusha.com-EA580C?style=for-the-badge" alt="Launch MatchCut Studio" /></a>
+  <a href="https://idusha.com/api/matchcut.json"><img src="https://img.shields.io/badge/Schema-JSON_API-181615?style=for-the-badge" alt="JSON Parameter Schema" /></a>
+  <img src="https://img.shields.io/badge/Export-MP4_%26_WebM-181615?style=for-the-badge" alt="Export MP4 and WebM" />
+  <img src="https://img.shields.io/badge/Sign--In-None-181615?style=for-the-badge" alt="No Sign-In Required" />
+</p>
 
-> This repository hosts the official public documentation and URL Parameter API reference for MatchCut.
+<p>
+  <a href="#quick-start">Quick Start</a> &bull;
+  <a href="#features">Features</a> &bull;
+  <a href="#how-it-works">How It Works</a> &bull;
+  <a href="#url-parameter-api">URL Parameter API</a> &bull;
+  <a href="#examples">Examples</a> &bull;
+  <a href="#faq">FAQ</a>
+</p>
 
----
-
-## Navigation
-
-- [Quick Start](#quick-start)
-- [Key Features](#key-features)
-- [How It Works](#how-it-works)
-- [URL Parameter API Reference](#url-parameter-api-reference)
-- [Ready-to-Use URL Examples](#ready-to-use-url-examples)
-- [Browser Compatibility & Export Formats](#browser-compatibility--export-formats)
-- [Frequently Asked Questions](#frequently-asked-questions)
-- [Creator & Links](#creator--links)
+</div>
 
 ---
+
+> **Official Documentation Repository:** This repository contains the public documentation and URL Parameter API reference for MatchCut. Try the live tool at **[matchcut.idusha.com](https://matchcut.idusha.com/)** or **[idusha.com/matchcut](https://idusha.com/matchcut)**.
 
 ## Quick Start
 
-1. Open [https://matchcut.idusha.com/](https://matchcut.idusha.com/).
-2. Type your **Target Keyword** (up to `24` characters) and pick an aspect ratio (`9:16`, `4:5`, `16:9`, or `1:1`).
-3. Adjust framing, paper texture, blur, and sound effect if needed, then click **Export Video** to download your `.mp4` or `.webm` clip.
+1. Open **[matchcut.idusha.com](https://matchcut.idusha.com/)**.
+2. Enter your **Target Keyword** (up to `24` characters) and pick an aspect ratio (`9:16`, `4:5`, `16:9`, or `1:1`).
+3. Customize framing, paper texture, blur, and sound effects, then click **Export Video** to download `.mp4` (or `.webm` fallback).
 
-To share a direct link that opens straight into the video with zero editor UI, click **API Link** in the studio header (adds `player=1` automatically).
+Want a direct link that opens straight into the video with zero editor UI? Click **API Link** in the header (it adds `player=1` automatically).
 
 ---
 
-## Key Features
+## Features
 
-- **Center-Locked Keyword Alignment:** Keeps your target phrase fixed at exact center `(0, 0)` while surrounding editorial sentences, paragraphs, and paper textures switch on every cut.
-- **Physical Crumpled Paper Shading:** Uses a 4-octave ridged noise heightmap with directional lighting (`multiply` blend) so printed ink and highlighter marker strokes follow real paper creases.
-- **Two Framing Modes:**
-  - `macro` (default): Tight close-up crop of a printed page where blurred text naturally overflows the frame edges.
-  - `cutout`: Framed torn-paper sheet with customizable edge thickness, intensity, serration detail, cutout amplitude, and drop shadow.
-- **Macro Depth-of-Field Blur & Lens Effects:** Choose between a 9-pass **vertical directional streak blur** or a **radial spotlight blur**, plus optional chromatic aberration and corner vignette.
-- **Frame-Synced Sound Effects:** Synthesizes crisp mechanical **Shutter** clicks or soft **Paper** flicks synced to each visual cut and records them directly into the exported video.
-- **Editable URL Parameter API:** Configure every visual, timing, audio, and export setting directly from query parameters in a shareable link.
-- **No Sign-In & Zero Uploads:** All rendering and video encoding run locally inside the browser using HTML5 Canvas, Web Audio API, and `MediaRecorder`.
+| Category | What MatchCut Supports |
+| :--- | :--- |
+| **Keyword Lock** | Shifts the entire unified text block by `(-kwCenterX, -kwLineY)` so your keyword stays fixed at exact `(0, 0)` on every cut. |
+| **Paper Physics** | 4-octave ridged heightmap and directional lighting (`multiply` blend) so printed ink and marker highlights follow real creases. |
+| **Framing Modes** | **`macro`** (default close-up crop with natural edge overflow) and **`cutout`** (framed torn-paper sheet with custom edges and shadow). |
+| **Blur & Lens** | 9-pass **vertical directional streak blur** or **radial spotlight blur**, plus chromatic aberration and corner vignette. |
+| **Synced Audio** | Mechanical **Shutter** click or soft **Paper** flick synthesized per cut and recorded directly into the exported video. |
+| **URL API** | Configure every control, aspect ratio, duration (`1-60s`), speed (`1-30 FPS`), player mode, and auto-export straight from the URL. |
+| **Zero Uploads** | Runs 100% locally in your browser using HTML5 Canvas, Web Audio API, and `MediaRecorder`. No account or watermark. |
 
 ---
 
 ## How It Works
 
-1. **Unified Page Flow:** Each frame builds a continuous editorial layout from **8** paper/font styles, **18** sentence templates, and **12** body paragraphs mixed with co-prime strides so longer exports (up to `60s`) avoid repetitive frames.
-2. **Exact Coordinate Shift:** The wrapped text block uses a single left margin and shifts by `(-kwCenterX, -kwLineY)` so the target keyword always lands at exact `(0, 0)`. Every third frame switches to a bold headline cut with clean white space above the heading.
-3. **Auto-Fit Scaling:** Wide keywords scale down automatically to stay within `66%` of the canvas width so text never clips.
-4. **Depth-of-Field Composite:** The full frame is blurred onto the main canvas, then the sharp center band is composited back through a feathered gradient mask.
-5. **Local Video & Audio Encoding:** `canvas.captureStream(30)` and `MediaStreamAudioDestinationNode` feed `MediaRecorder` at `6 Mbps` to produce the downloadable clip.
+```mermaid
+flowchart LR
+  A["URL Params / Studio UI"] --> B["Unified Text Flow (8 styles, 18 templates, 12 paragraphs)"]
+  B --> C["Exact Shift (-kwCenterX, -kwLineY)"]
+  C --> D["Crumpled Heightmap (multiply) + Torn Cutout"]
+  D --> E["DOF Blur (vertical / radial) + Vignette"]
+  E --> F["Web Audio SFX + MediaRecorder (6 Mbps)"]
+  F --> G["MP4 / WebM Download or Native Player"]
+```
+
+- Long exports (up to `60s`) mix templates using co-prime strides so frames do not look repetitive.
+- Every third frame switches to a bold headline cut with clean breathing space above the heading.
+- Wide keywords auto-scale to stay inside `66%` of the canvas width so text never clips.
 
 ---
 
-## URL Parameter API Reference
+## URL Parameter API
 
-Every control in MatchCut can be configured by editing URL query parameters on either endpoint:
+Edit query parameters directly on either endpoint to configure, share, embed, or auto-export any clip:
 
 ```text
 https://matchcut.idusha.com/
 https://idusha.com/matchcut
 ```
 
-A machine-readable JSON copy of this specification is available at:
+Machine-readable JSON schema:
 
 ```text
 https://idusha.com/api/matchcut.json
@@ -83,85 +90,90 @@ https://idusha.com/api/matchcut.json
 
 ### Core & Output
 
-| Parameter | Type | Allowed Values / Range | Default | Description |
+| Parameter | Type | Values / Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `keyword` | string | Up to `24` chars (URL-encoded) | `Idusha Manaka` | Target word or phrase locked at canvas center. |
+| `keyword` | string | Max `24` chars (URL-encoded) | `Idusha Manaka` | Target word or phrase locked at canvas center. |
 | `aspect` | string | `9:16`, `4:5`, `16:9`, `1:1` | `9:16` | Output resolution (`720x1280`, `720x900`, `1280x720`, `900x900`). |
-| `fps` | integer | `1` to `30` | `10` | Playback and export cut speed in frames per second. |
+| `fps` | integer | `1` to `30` | `10` | Playback and export cut speed. |
 | `duration` | integer | `1` to `60` | `4` | Exported video length in seconds. |
 | `frame` | integer | `0` to `9999` | `0` | Starting frame seed index. |
-| `highlight` | string | 6-digit hex without `#` (`FDE047`, `FB923C`, `F87171`, `67E8F9`) or `none` | `FDE047` | Highlighter marker color behind the target keyword. |
-| `font` | string | `auto`, `serif`, `sans`, `mono` | `auto` | Typography style (`auto` cycles editorial fonts per frame). |
-| `framing` | string | `macro`, `cutout` | `macro` | `macro` = close-up crop; `cutout` = framed torn-paper sheet with shadow. |
+| `highlight` | string | 6-digit hex (no `#`) or `none` | `FDE047` | Highlighter marker color behind the keyword. |
+| `font` | string | `auto`, `serif`, `sans`, `mono` | `auto` | Typography mode across cuts. |
+| `framing` | string | `macro`, `cutout` | `macro` | Close-up crop or framed torn-paper sheet. |
 
-### Paper & Shadow
+<details>
+<summary><strong>Paper &amp; Shadow Parameters (10 parameters)</strong></summary>
+<br />
 
 | Parameter | Type | Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `paperSize` | integer | `20` to `100` | `50` | Scales the paper sheet and typography size (`cutout` shows torn edges below `100`). |
-| `edgeThickness` | integer | `0` to `100` | `35` | Stroke width of the torn paper edge (`cutout` mode). |
-| `edgeIntensity` | integer | `0` to `100` | `50` | Opacity of the torn paper edge highlight (`cutout` mode). |
-| `edgeDetails` | integer | `0` to `100` | `50` | Frequency of serrations along the torn border (`cutout` mode). |
-| `cutoutStyle` | integer | `0` to `100` | `50` | Jaggedness amplitude of the torn cutout border (`cutout` mode). |
-| `textureStrength` | integer | `0` to `100` | `30` | Opacity of crumpled paper heightmap shading and grain. |
+| `paperSize` | integer | `20` to `100` | `50` | Scales paper sheet and typography size. |
+| `edgeThickness` | integer | `0` to `100` | `35` | Torn paper edge stroke width (`cutout` mode). |
+| `edgeIntensity` | integer | `0` to `100` | `50` | Torn paper edge highlight opacity (`cutout` mode). |
+| `edgeDetails` | integer | `0` to `100` | `50` | Serration frequency along torn border (`cutout` mode). |
+| `cutoutStyle` | integer | `0` to `100` | `50` | Jaggedness amplitude of torn border (`cutout` mode). |
+| `textureStrength` | integer | `0` to `100` | `30` | Crumpled heightmap shading and grain opacity. |
 | `shadowX` | integer | `0` to `100` | `50` | Horizontal drop shadow offset (`50` = centered). |
 | `shadowY` | integer | `0` to `100` | `50` | Vertical drop shadow offset (`50` = centered). |
 | `shadowBlur` | integer | `0` to `100` | `20` | Drop shadow blur radius (`cutout` mode). |
 | `shadowStrength` | integer | `0` to `100` | `50` | Drop shadow opacity (`cutout` mode). |
 
-### Blur, Lens & Audio
+</details>
 
-| Parameter | Type | Allowed Values / Range | Default | Description |
+<details>
+<summary><strong>Blur, Lens &amp; Audio Parameters (8 parameters)</strong></summary>
+<br />
+
+| Parameter | Type | Values / Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `blurType` | string | `vertical`, `radial` | `vertical` | Depth-of-field focus mask (`vertical` streak smear or `radial` spotlight). |
+| `blurType` | string | `vertical`, `radial` | `vertical` | Vertical streak smear or radial spotlight mask. |
 | `blurIntensity` | integer | `0` to `100` | `42` | Out-of-focus blur strength (`0` = sharp everywhere). |
-| `chromatic` | boolean | `0` or `1` | `0` | Enables subtle RGB chromatic aberration on lens edges. |
+| `chromatic` | boolean | `0` or `1` | `0` | Subtle RGB chromatic aberration on lens edges. |
 | `vignette` | integer | `0` to `100` | `25` | Edge darkening vignette strength. |
-| `jitter` | boolean | `0` or `1` | `1` | Enables slight per-frame rotation and zoom variation. |
-| `jitterAmount` | integer | `0` to `100` | `50` | Intensity of per-frame rotation and zoom jitter. |
-| `sound` | string | `shutter`, `paper`, `mute` | `shutter` | Sound effect synthesized on each cut. |
+| `jitter` | boolean | `0` or `1` | `1` | Enables micro rotation and zoom jitter per cut. |
+| `jitterAmount` | integer | `0` to `100` | `50` | Intensity of per-frame jitter. |
+| `sound` | string | `shutter`, `paper`, `mute` | `shutter` | Sound effect synthesized per frame cut. |
 | `volume` | integer | `0` to `100` | `70` | Audio volume percentage. |
 
-### Player, Theme & Export
+</details>
 
-| Parameter | Type | Allowed Values | Default | Description |
+<details>
+<summary><strong>Player, Theme &amp; Export Parameters (5 parameters)</strong></summary>
+<br />
+
+| Parameter | Type | Values | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `theme` | string | `light`, `dark` | `dark` | Studio UI theme (`light` = Cream Neo-Brutalist, `dark` = Charcoal Neo-Brutalist). |
+| `theme` | string | `light`, `dark` | `dark` | Studio UI theme (`light` = Cream, `dark` = Charcoal). |
 | `autoplay` | boolean | `0` or `1` | `1` | Starts playback automatically on load. |
-| `player` | boolean | `0` or `1` | `0` | Renders directly as a standalone native `<video controls>` player with built-in Download button and zero studio UI. |
+| `player` | boolean | `0` or `1` | `0` | Standalone native `<video controls>` player with Download button. |
 | `embed` | boolean | `0` or `1` | `0` | Alias for `player=1`. |
-| `autoExport` | boolean | `0` or `1` | `0` | Automatically renders and downloads the video when the page loads. |
+| `autoExport` | boolean | `0` or `1` | `0` | Automatically renders and downloads video on page load. |
 
-### Rules for Building Valid URLs
-
-1. Always URL-encode `keyword` (for example, spaces as `%20`). Maximum length is `24` characters.
-2. Pass `highlight` as a 6-digit hex code **without** `#` (for example, `FDE047`), or `none` to turn off the marker.
-3. Keep numbers within their valid bounds (`paperSize`: `20..100`, `fps`: `1..30`, `duration`: `1..60`, `frame`: `0..9999`, all other sliders: `0..100`).
-4. Include `player=1` whenever you want a link to open straight into the standalone video player.
+</details>
 
 ---
 
-## Ready-to-Use URL Examples
+## Examples
 
-### Reels, Shorts & TikTok (`9:16`) Direct Video Player
+**Reels / TikTok (`9:16`) direct native video player (`player=1`):**
 
 ```text
 https://matchcut.idusha.com/?keyword=CodeChamp%202026&aspect=9:16&fps=10&duration=4&highlight=FDE047&blurType=vertical&blurIntensity=42&sound=shutter&volume=70&player=1
 ```
 
-### YouTube Widescreen (`16:9`) with Radial Blur & Chromatic Aberration
+**YouTube widescreen (`16:9`) with radial blur & chromatic aberration:**
 
 ```text
 https://matchcut.idusha.com/?keyword=Design%20Systems&aspect=16:9&fps=12&duration=5&highlight=FB923C&blurType=radial&blurIntensity=65&chromatic=1&sound=shutter
 ```
 
-### Torn Paper Cutout Sheet (`4:5`) with Drop Shadow
+**Torn paper cutout sheet (`4:5`) with drop shadow:**
 
 ```text
 https://matchcut.idusha.com/?keyword=Archive&aspect=4:5&framing=cutout&paperSize=50&cutoutStyle=75&edgeThickness=45&edgeDetails=70&shadowX=62&shadowY=65&shadowBlur=35&shadowStrength=65&player=1
 ```
 
-### Auto-Download Video on Load
+**Auto-download video on page load (`autoExport=1`):**
 
 ```text
 https://matchcut.idusha.com/?keyword=Idusha%20Manaka&aspect=9:16&duration=6&autoExport=1
@@ -169,56 +181,69 @@ https://matchcut.idusha.com/?keyword=Idusha%20Manaka&aspect=9:16&duration=6&auto
 
 ---
 
-## Browser Compatibility & Export Formats
+## Browser Compatibility
 
 | Browser | Live Preview | Export Format | Synced Audio |
-| :--- | :--- | :--- | :--- |
-| Chrome (Desktop & Mobile) | Supported | `.mp4` | Yes |
-| Brave (Desktop & Mobile) | Supported | `.mp4` | Yes |
-| Edge (Desktop) | Supported | `.mp4` | Yes |
-| Safari (macOS & iOS) | Supported | `.mp4` | Yes |
-| Firefox | Supported | `.webm` (automatic fallback) | Yes |
+| :--- | :---: | :---: | :---: |
+| Chrome (Desktop &amp; Mobile) | Yes | `.mp4` | Yes |
+| Brave (Desktop &amp; Mobile) | Yes | `.mp4` | Yes |
+| Edge (Desktop) | Yes | `.mp4` | Yes |
+| Safari (macOS &amp; iOS) | Yes | `.mp4` | Yes |
+| Firefox | Yes | `.webm` (fallback) | Yes |
 
 ---
 
-## Frequently Asked Questions
+## FAQ
 
-### What is MatchCut?
-MatchCut is a free, browser-based Paper Text Match Cut video generator built by Idusha Manaka in Colombo, Sri Lanka. It keeps a target keyword locked at the center of the frame while cycling crumpled paper pages, typography, depth-of-field blur, and frame-synced audio, exporting directly to MP4 or WebM.
+<details>
+<summary><strong>What is MatchCut?</strong></summary>
+<p>MatchCut is a free, browser-based Paper Text Match Cut video generator created by Idusha Manaka in Sri Lanka. It locks a target keyword at the center of crumpled paper layouts with depth-of-field blur and frame-synced audio, exporting directly to MP4 or WebM.</p>
+</details>
 
-### Is MatchCut free and does it require a login?
-Yes, MatchCut is completely free to use with no sign-in, no subscription, and no watermark on exported videos.
+<details>
+<summary><strong>Is MatchCut free? Do I need an account?</strong></summary>
+<p>Yes, it is free with no sign-in, no subscription, and no watermark.</p>
+</details>
 
-### Which aspect ratios are supported?
-MatchCut supports four standard output sizes: `9:16` (`720x1280` for Reels, TikTok, and YouTube Shorts), `4:5` (`720x900` for Instagram feed), `16:9` (`1280x720` for YouTube and widescreen video), and `1:1` (`900x900` square).
+<details>
+<summary><strong>Which aspect ratios and durations are supported?</strong></summary>
+<p>Supports <code>9:16</code>, <code>4:5</code>, <code>16:9</code>, and <code>1:1</code>, with duration from <code>1</code> to <code>60</code> seconds and speed from <code>1</code> to <code>30</code> FPS.</p>
+</details>
 
-### How long can an exported video be?
-You can choose any duration from `1` to `60` seconds and any speed from `1` to `30` frames per second, either from the **Core** tab sliders or via the `duration` and `fps` URL parameters.
+<details>
+<summary><strong>How do I share a link that plays only the video?</strong></summary>
+<p>Click <strong>API Link</strong> in the studio header or append <code>player=1</code> to the URL. That opens a clean full-viewport native <code>&lt;video controls&gt;</code> player with built-in Play/Pause, timeline, mute, fullscreen, and Download controls.</p>
+</details>
 
-### How do I share a link that opens only the video?
-Click **API Link** in the top-right corner of MatchCut or add `player=1` to your URL. Opening that link displays a standalone native `<video controls>` player with Play/Pause, timeline scrubbing, mute, fullscreen, and the browser's built-in Download button.
+<details>
+<summary><strong>Does MatchCut upload my text or video to a server?</strong></summary>
+<p>No. Every frame, paper texture, sound effect, and exported video is generated locally inside your browser.</p>
+</details>
 
-### Does MatchCut upload my text or video to a server?
-No. Every frame, paper texture, sound effect, and exported video file is generated locally inside your web browser.
+<details>
+<summary><strong>Why is audio muted until I click?</strong></summary>
+<p>Modern browsers pause <code>AudioContext</code> until your first click, tap, or key press. Clicking <strong>Play</strong>, tapping the preview canvas, or exporting unlocks audio immediately.</p>
+</details>
 
-### Why is sound silent until I interact with the page?
-Modern browsers block `AudioContext` playback until the first user click, tap, or key press. Clicking **Play**, tapping the preview canvas, or clicking **Export Video** unlocks sound immediately.
-
-### Can I use MatchCut on a mobile phone?
-Yes. MatchCut runs on modern mobile browsers including Chrome, Brave, and Safari on both Android and iOS.
+<details>
+<summary><strong>Can I use MatchCut on mobile phones?</strong></summary>
+<p>Yes. MatchCut runs on modern mobile browsers including Chrome, Brave, and Safari on Android and iOS.</p>
+</details>
 
 ---
 
-## Creator & Links
+<div align="center">
 
-**MatchCut** is designed and built by **Idusha Manaka** (Colombo, Sri Lanka).
+**MatchCut** is designed and built by **Idusha Manaka** (Sri Lanka)
 
-- **Studio:** [https://matchcut.idusha.com/](https://matchcut.idusha.com/)
-- **Portfolio:** [https://idusha.com](https://idusha.com)
-- **GitHub:** [https://github.com/idusha-manaka](https://github.com/idusha-manaka)
-- **LinkedIn:** [https://www.linkedin.com/in/idusha-manaka/](https://www.linkedin.com/in/idusha-manaka/)
-- **X (Twitter):** [https://x.com/IdushaManaka](https://x.com/IdushaManaka)
+[Studio](https://matchcut.idusha.com/) &bull;
+[Portfolio](https://idusha.com) &bull;
+[GitHub](https://github.com/idusha-manaka) &bull;
+[LinkedIn](https://www.linkedin.com/in/idusha-manaka/) &bull;
+[X](https://x.com/IdushaManaka)
 
----
+<br />
 
-*Paper match cut generator, text match cut online, newspaper text animation, crumpled paper video maker, kinetic typography MP4 export, free match cut tool Sri Lanka.*
+<sub>Paper match cut generator &middot; text match cut online &middot; newspaper text animation &middot; crumpled paper video maker &middot; kinetic typography MP4 export &middot; free video tool Sri Lanka</sub>
+
+</div>
