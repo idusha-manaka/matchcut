@@ -94,7 +94,8 @@ https://idusha.com/matchcut
 | :--- | :--- | :--- | :--- | :--- |
 | `theme` | string | `light`, `dark` | `dark` | Studio UI theme (`light` = Cream Neo-Brutalist, `dark` = Charcoal Neo-Brutalist). |
 | `autoplay` | boolean | `0` or `1` | `1` | Starts playback automatically on page load. |
-| `embed` | boolean | `0` or `1` | `0` | Hides the header and control panel to show only the live preview and export bar. |
+| `player` | boolean | `0` or `1` | `0` | Renders directly as a standalone native `<video controls>` player (with built-in browser Download button) and zero studio UI. |
+| `embed` | boolean | `0` or `1` | `0` | Alias for `player=1`. |
 | `autoExport` | boolean | `0` or `1` | `0` | Automatically starts exporting and downloading the video when the page loads. |
 
 ---
@@ -119,10 +120,10 @@ https://matchcut.idusha.com/?keyword=AI%20Systems&aspect=16:9&fps=12&duration=5&
 https://matchcut.idusha.com/?keyword=Archive&aspect=4:5&paperSize=38&cutoutStyle=75&edgeThickness=45&edgeDetails=70&shadowX=62&shadowY=65&shadowBlur=35&shadowStrength=65
 ```
 
-### Clean Embed View (`embed=1`)
+### Direct Native Video Player (`player=1`)
 
 ```text
-https://matchcut.idusha.com/?keyword=MatchCut&aspect=1:1&embed=1&theme=light
+https://matchcut.idusha.com/?keyword=MatchCut&aspect=1:1&player=1
 ```
 
 ---
@@ -140,7 +141,7 @@ GET https://idusha.com/api/matchcut.json
 1. Always URL-encode `keyword` (e.g. spaces as `%20`). Keep it at `24` characters or fewer.
 2. Pass `highlight` as a 6-character uppercase hex string **without** `#` (e.g. `FDE047`), or `none` to disable the marker.
 3. Clamp all numeric sliders to their documented `min`/`max` bounds (`paperSize` is `20..100`; `fps` is `1..30`; `duration` is `1..60`; `frame` is `0..9999`; all other sliders are `0..100`).
-4. Use `embed=1` when linking inside an `<iframe>` or minimal preview card.
+4. Use `player=1` (automatically included by the **API Link** button) when you want the URL to open straight into a pure `<video controls>` player with zero studio UI and native browser download controls.
 
 ---
 
