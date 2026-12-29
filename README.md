@@ -8,7 +8,7 @@
 [![Processing](https://img.shields.io/badge/Rendering-100%25_Client--Side-181615?style=flat-square)](#how-it-works)
 [![API Schema](https://img.shields.io/badge/URL_API-JSON_Schema-181615?style=flat-square)](https://idusha.com/api/matchcut.json)
 
-MatchCut is a free, browser-based **Paper Text Match Cut video generator** created by **Idusha Manaka** in **Colombo, Sri Lanka**. It locks any target word or phrase at the exact center of the frame while rapidly cycling through crumpled paper surfaces, editorial typography, depth-of-field blur, and frame-synced sound effects. Everything renders locally in your browser and exports directly to **MP4** (or **WebM** fallback) with no account, watermark, or server upload.
+MatchCut is a free, browser-based **Paper Text Match Cut video generator** created by **Idusha Manaka** in **Sri Lanka**. It locks any target word or phrase at the exact center of the frame while rapidly cycling through crumpled paper surfaces, editorial typography, depth-of-field blur, and frame-synced sound effects. Everything renders locally in your browser and exports directly to **MP4** (or **WebM** fallback) with no account, watermark, or server upload.
 
 - **Launch Studio:** [https://matchcut.idusha.com/](https://matchcut.idusha.com/)
 - **Alternate URL:** [https://idusha.com/matchcut](https://idusha.com/matchcut)
