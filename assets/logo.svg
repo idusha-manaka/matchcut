@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">MatchCut logo</title>
+  <desc id="desc">Minimal layered paper sheets with a centered yellow highlighter bar and burnt orange cut mark.</desc>
+  <rect width="1200" height="1200" fill="#FFFFFF"/>
+  <!-- Back angled paper sheet -->
+  <rect x="295" y="210" width="540" height="700" rx="52" transform="rotate(-7 565 560)" fill="#E5E0D5"/>
+  <!-- Middle crisp paper sheet -->
+  <rect x="330" y="220" width="540" height="700" rx="52" fill="#181615"/>
+  <!-- Inner subtle paper lines -->
+  <rect x="420" y="340" width="360" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="420" y="410" width="270" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.16"/>
+  <rect x="420" y="706" width="340" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="420" y="776" width="220" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.16"/>
+  <!-- Locked center highlighter band -->
+  <rect x="230" y="512" width="740" height="124" rx="20" fill="#FDE047"/>
+  <!-- Sharp cut accent bar -->
+  <rect x="360" y="556" width="480" height="36" rx="18" fill="#181615"/>
+  <!-- Left & right orange match-cut alignment ticks -->
+  <rect x="176" y="546" width="24" height="56" rx="12" fill="#EA580C"/>
+  <rect x="1000" y="546" width="24" height="56" rx="12" fill="#EA580C"/>
+</svg>
