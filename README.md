@@ -34,8 +34,8 @@
 ## Quick Start
 
 1. Open **[matchcut.idusha.com](https://matchcut.idusha.com/)**.
-2. Enter your **Target Keyword** (up to `24` characters) and pick an aspect ratio (`9:16`, `4:5`, `16:9`, or `1:1`).
-3. Customize framing, paper texture, blur, and sound effects, then click **Export Video** to download `.mp4` (or `.webm` fallback).
+2. Enter your **Target Keyword** (up to `60` characters) and pick its anchor position on the 3x3 grid plus an aspect ratio (`9:16`, `4:5`, `16:9`, or `1:1`).
+3. Customize framing, paper texture, blur, and sound effects (or upload your own music / try the built-in sample MP3), then click **Export Video** to download `.mp4` (or `.webm` fallback).
 
 Want a direct link that opens straight into the video with zero editor UI? Click **API Link** in the header (it adds `player=1` automatically).
 
@@ -45,12 +45,12 @@ Want a direct link that opens straight into the video with zero editor UI? Click
 
 | Category | What MatchCut Supports |
 | :--- | :--- |
-| **Keyword Lock** | Shifts the entire unified text block by `(-kwCenterX, -kwLineY)` so your keyword stays fixed at exact `(0, 0)` on every cut. |
+| **Keyword Lock** | Shifts the entire unified text block so your keyword stays fixed at any of the 9 anchor positions (`top-left` through `bottom-right`) on every cut. |
 | **Paper Physics** | 4-octave ridged heightmap and directional lighting (`multiply` blend) so printed ink and marker highlights follow real creases. |
 | **Framing Modes** | **`macro`** (default close-up crop with natural edge overflow) and **`cutout`** (framed torn-paper sheet with custom edges and shadow). |
-| **Blur & Lens** | 9-pass **vertical directional streak blur** or **radial spotlight blur**, plus chromatic aberration and corner vignette. |
-| **Synced Audio** | Mechanical **Shutter** click or soft **Paper** flick synthesized per cut and recorded directly into the exported video. |
-| **URL API** | Configure every control, aspect ratio, duration (`1-60s`), speed (`1-30 FPS`), player mode, and auto-export straight from the URL. |
+| **Blur & Lens** | 9-pass **vertical directional streak blur** or **radial spotlight blur** that tracks your chosen keyword position, plus chromatic aberration and corner vignette. |
+| **Synced Audio** | Mechanical **Shutter** click or soft **Paper** flick per cut, plus custom audio/music upload and a built-in **Try Sample MP3** that auto-syncs video duration. |
+| **URL API** | Configure every control, position, aspect ratio, duration (`1-60s`), speed (`1-30 FPS`), sample audio, player mode, and auto-export straight from the URL. |
 | **Zero Uploads** | Runs 100% locally in your browser using HTML5 Canvas, Web Audio API, and `MediaRecorder`. No account or watermark. |
 
 ---
@@ -69,7 +69,7 @@ flowchart LR
 
 - Long exports (up to `60s`) mix templates using co-prime strides so frames do not look repetitive.
 - Every third frame switches to a bold headline cut with clean breathing space above the heading.
-- Wide keywords auto-scale to stay inside `66%` of the canvas width so text never clips.
+- Multi-word keywords stay on one line and auto-scale so text stays inside the canvas for every position.
 
 ---
 
@@ -91,10 +91,11 @@ https://matchcut.idusha.com/api/matchcut.json
 
 | Parameter | Type | Values / Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `keyword` | string | Max `24` chars (URL-encoded) | `Idusha Manaka` | Target word or phrase locked at canvas center. |
+| `keyword` | string | Max `60` chars (URL-encoded) | `Idusha Manaka` | Target word or phrase locked at the selected position. |
+| `position` | string | `top-left`, `top-center`, `top-right`, `middle-left`, `center`, `middle-right`, `bottom-left`, `bottom-center`, `bottom-right` | `center` | 3x3 anchor position for the keyword and focus mask (`pos` alias supported). |
 | `aspect` | string | `9:16`, `4:5`, `16:9`, `1:1` | `9:16` | Output resolution (`720x1280`, `720x900`, `1280x720`, `900x900`). |
 | `fps` | integer | `1` to `30` | `10` | Playback and export cut speed. |
-| `duration` | integer | `1` to `60` | `4` | Exported video length in seconds. |
+| `duration` | number | `1` to `60` | `4` | Exported video length in seconds (supports `0.1s` precision). |
 | `frame` | integer | `0` to `9999` | `0` | Starting frame seed index. |
 | `highlight` | string | 6-digit hex (no `#`) or `none` | `FDE047` | Highlighter marker color behind the keyword. |
 | `font` | string | `auto`, `serif`, `sans`, `mono` | `auto` | Typography mode across cuts. |
@@ -120,7 +121,7 @@ https://matchcut.idusha.com/api/matchcut.json
 </details>
 
 <details>
-<summary><strong>Blur, Lens &amp; Audio Parameters (8 parameters)</strong></summary>
+<summary><strong>Blur, Lens &amp; Audio Parameters (9 parameters)</strong></summary>
 <br />
 
 | Parameter | Type | Values / Range | Default | Description |
@@ -133,6 +134,7 @@ https://matchcut.idusha.com/api/matchcut.json
 | `jitterAmount` | integer | `0` to `100` | `50` | Intensity of per-frame jitter. |
 | `sound` | string | `shutter`, `paper`, `mute` | `shutter` | Sound effect synthesized per frame cut. |
 | `volume` | integer | `0` to `100` | `70` | Audio volume percentage. |
+| `sampleAudio` | boolean | `0` or `1` | `0` | Loads `/audio/matchcut-sample.mp3` and auto-syncs video duration when `duration` is omitted. |
 
 </details>
 
