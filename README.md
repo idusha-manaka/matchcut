@@ -157,7 +157,7 @@ https://matchcut.idusha.com/api/matchcut.json
 **Reels / TikTok (`9:16`) direct native video player (`player=1`):**
 
 ```text
-https://matchcut.idusha.com/?keyword=CodeChamp%202026&aspect=9:16&fps=10&duration=4&highlight=FDE047&blurType=vertical&blurIntensity=42&sound=shutter&volume=70&player=1
+https://matchcut.idusha.com/?keyword=Hello%20World&aspect=9:16&fps=10&duration=4&highlight=FDE047&blurType=vertical&blurIntensity=42&sound=shutter&volume=70&player=1
 ```
 
 **YouTube widescreen (`16:9`) with radial blur & chromatic aberration:**
