@@ -50,12 +50,13 @@ Want a direct link that opens straight into the video with zero editor UI? Click
 | **34 Fonts** | Theme default plus 33 serif, sans, display, monospace, and handwriting typefaces loaded on demand. |
 | **Highlight Styles** | `Highlighter`, `Solid Block`, `Stroke Line`, `Border Frame`, and `Plain`, with 9 swatches plus a custom color picker. |
 | **Page Source** | Switch between **Generated Pages** or **My Images** (upload your own page screenshots to jump between them per cut). |
-| **Pacing & Hold** | `Constant`, `Accelerate`, or `Ease Off` pacing curves (`1-30 FPS`) plus `0-5s` final frame hold. |
+| **Pacing & Modes** | `Match Cuts` or **Highlight Sweep** (`clipMode=cuts\|sweep`), 4 pacing curves (`Constant`, `Accelerate`, `Ease Off`, `Wave`), BPM **Beat Sync** (`40-220 BPM`), **End Card** with deep impact hit (`0.6s`, `120->32Hz`), and `0-5s` final frame hold. |
+| **Visual Effects** | **Camera Push** zoom drift (`0-100%`), deterministic **Cut Tilt** (`±0.045 rad`), **Film Grain** (`4` cached `192x192` tiles), and ghost-free transparent blur (`destination-out` + `lighter`). |
 | **Export Formats** | **MP4 Video**, **WebM Video** (keeps transparency), **PNG Sequence (.ZIP)**, **Chroma Key MP4** (`#00FF00`), and **Animated GIF**, at `24`/`30 fps` and `720p`/`1080p`/`2K`/`4K`. |
 | **Paper Physics** | 4-octave ridged heightmap and directional lighting (`multiply` blend) so printed ink and marker highlights follow real creases. |
 | **Framing Modes** | **`macro`** (default close-up crop with natural edge overflow) and **`cutout`** (framed torn-paper sheet with custom edges and shadow). |
 | **Blur & Lens** | 9-pass **vertical directional streak blur** or **radial spotlight blur** that tracks your chosen keyword position, plus chromatic aberration and corner vignette. |
-| **Synced Audio** | 11 frame-synced modes (`Snap`, `Flick`, `Reel`, `Eject`, `Pop`, `Keys`, `Tick`, `Sweep`, `Impact`, **Custom Sound Builder**, and `Mute`) routed through a soft dynamics limiter, plus custom audio/music upload and a built-in **Try Sample MP3** that auto-mutes SFX and syncs video duration. |
+| **Synced Audio** | 11 frame-synced modes (`Snap`, `Flick`, `Reel`, `Eject`, `Pop`, `Keys`, `Tick`, `Sweep`, `Impact`, **Custom Sound Builder**, and `Mute`) boosted 1.8x through a soft dynamics limiter, plus custom audio/music upload with `0.4s` linear auto fade-out and a built-in **Try Sample MP3** that auto-mutes SFX and syncs video duration. |
 | **Presets & UI** | 4 ready-made 1-click presets (`vintage`, `tiktok`, `soft`, `minimal`) with collapsible **Advanced Controls**. |
 | **URL API** | Configure presets, position, aspect ratio, duration (`1-60s`), speed (`1-30 FPS`), custom sound synth, sample audio, player mode, and auto-export straight from the URL. |
 | **Zero Uploads** | Runs 100% locally in your browser using HTML5 Canvas, Web Audio API, and `MediaRecorder`. No account or watermark. |
@@ -104,8 +105,13 @@ https://matchcut.idusha.com/api/matchcut.json
 | `textZoom` | integer | `40` to `200` | `100` | Scales how big the text appears inside the frame. |
 | `pageTheme` | string | `classic`, `auto`, `broadsheet`, `night`, `hardcover`, `reference`, `timeline`, `editorial`, `console`, `notes`, `index`, `briefing`, `thread` | `classic` | Original light crumpled-paper default (`classic`), `auto` to cycle all 11 themes, or pick any specific theme. |
 | `background` | string | `page`, `transparent` | `page` | Opaque page or transparent alpha background. |
-| `buildup` | string | `steady`, `speedup`, `slowdown` | `steady` | Pacing curve across cuts (Constant, Accelerate, Ease Off). |
-| `hold` | number | `0` to `5` | `0` | Extra seconds held on the final cut. |
+| `clipMode` | string | `cuts`, `sweep` | `cuts` | Multi-page Match Cuts or single-frame left-to-right Highlight Sweep. |
+| `sweepSec` | number | `0.4` to `4` | `1.2` | Animation duration when `clipMode=sweep`. |
+| `buildup` | string | `steady`, `speedup`, `slowdown`, `wave` | `steady` | Pacing curve across cuts (Constant, Accelerate, Ease Off, Wave). |
+| `beatSync` | boolean | `0` or `1` | `0` | Aligns cuts to nearest beat division (`[0.5, 1, 2, 4, 8]`). |
+| `bpm` | integer | `40` to `220` | `120` | Tempo used when `beatSync=1`. |
+| `endCard` | boolean | `0` or `1` | `0` | Appends a clean closing card with a deep impact hit (`0.6s`, `120->32Hz`). |
+| `hold` | number | `0` to `5` | `0` | Extra seconds held on the final cut (or end card). |
 | `format` | string | `mp4`, `webm`, `png-zip`, `greenscreen`, `gif` | `mp4` | Output export format. |
 | `size` | string | `720p`, `1080p`, `2k`, `4k` | `1080p` | Output resolution preset. |
 | `exportFps` | integer | `24`, `30` | `30` | Video container frame rate. |
@@ -150,6 +156,9 @@ https://matchcut.idusha.com/api/matchcut.json
 | `vignette` | integer | `0` to `100` | `25` | Edge darkening vignette strength. |
 | `jitter` | boolean | `0` or `1` | `1` | Enables micro rotation and zoom jitter per cut. |
 | `jitterAmount` | integer | `0` to `100` | `50` | Intensity of per-frame jitter. |
+| `cutTilt` | boolean | `0` or `1` | `0` | Adds a deterministic small random tilt (`±0.045 rad`) per cut. |
+| `cameraPush` | integer | `0` to `100` | `0` | Subtle zoom-in drift inside each cut. |
+| `filmGrain` | integer | `0` to `100` | `0` | Overlays 4 cached `192x192` monochrome film grain tiles per frame. |
 | `sound` | string | `shutter`, `paper`, `reel`, `eject`, `pop`, `keys`, `chime`, `sweep`, `impact`, `custom`, `mute` | `shutter` | Sound effect mode per frame cut (auto-mutes when sample/uploaded audio loads). |
 | `sfxWave` | string | `noise`, `triangle`, `square`, `sine` | `noise` | Waveform used when `sound=custom`. |
 | `sfxFreq` | integer | `400` to `4000` | `1900` | Center pitch/frequency in Hz for `sound=custom`. |
