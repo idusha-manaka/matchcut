@@ -156,10 +156,16 @@ https://matchcut.idusha.com/api/matchcut.json
 
 ## Examples
 
-**Reels / TikTok (`9:16`) direct native video player (`player=1`):**
+**Reels / TikTok (`9:16`) direct native video player with sample MP3 (`player=1&sampleAudio=1`):**
 
 ```text
-https://matchcut.idusha.com/?keyword=Hello%20World&aspect=9:16&fps=10&duration=4&highlight=FDE047&blurType=vertical&blurIntensity=42&sound=shutter&volume=70&player=1
+https://matchcut.idusha.com/?keyword=Hello%20World&position=center&aspect=9:16&fps=10&highlight=FDE047&blurType=vertical&blurIntensity=42&sound=shutter&volume=70&sampleAudio=1&player=1
+```
+
+**Top-left anchor placement (`position=top-left`) with longer phrase:**
+
+```text
+https://matchcut.idusha.com/?keyword=Paper%20Match%20Cut%20Studio&position=top-left&aspect=9:16&fps=10&duration=4&highlight=FDE047&blurType=radial&sound=paper
 ```
 
 **YouTube widescreen (`16:9`) with radial blur & chromatic aberration:**
@@ -219,6 +225,11 @@ https://matchcut.idusha.com/?keyword=Idusha%20Manaka&aspect=9:16&duration=6&auto
 <details>
 <summary><strong>Does MatchCut upload my text or video to a server?</strong></summary>
 <p>No. Every frame, paper texture, sound effect, and exported video is generated locally inside your browser.</p>
+</details>
+
+<details>
+<summary><strong>Can I upload my own music or test with a sample audio track?</strong></summary>
+<p>Yes. Click <strong>Upload Audio</strong> to load any local <code>.mp3</code>, <code>.wav</code>, <code>.m4a</code>, or <code>.ogg</code> file, or click <strong>Try Sample MP3</strong> (or pass <code>sampleAudio=1</code> in the URL) to load <code>/audio/matchcut-sample.mp3</code>. MatchCut automatically syncs the clip duration (to <code>0.1s</code> precision) to the audio length and mixes it directly into the exported video.</p>
 </details>
 
 <details>
