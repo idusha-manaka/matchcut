@@ -102,7 +102,7 @@ https://matchcut.idusha.com/api/matchcut.json
 | `keyword` | string | Max `80` chars (URL-encoded) | `Idusha Manaka` | Target word, phrase, or sentence locked at the selected position. |
 | `textMode` | string | `all`, `word` | `all` | Keep full phrase every cut or step word-by-word across the sentence. |
 | `textZoom` | integer | `40` to `200` | `100` | Scales how big the text appears inside the frame. |
-| `pageTheme` | string | `auto`, `broadsheet`, `night`, `hardcover`, `reference`, `timeline`, `editorial`, `console`, `notes`, `index`, `briefing`, `thread` | `auto` | Visual page theme or cycle across all 11 themes. |
+| `pageTheme` | string | `classic`, `auto`, `broadsheet`, `night`, `hardcover`, `reference`, `timeline`, `editorial`, `console`, `notes`, `index`, `briefing`, `thread` | `classic` | Original light crumpled-paper default (`classic`), `auto` to cycle all 11 themes, or pick any specific theme. |
 | `background` | string | `page`, `transparent` | `page` | Opaque page or transparent alpha background. |
 | `buildup` | string | `steady`, `speedup`, `slowdown` | `steady` | Pacing curve across cuts (Constant, Accelerate, Ease Off). |
 | `hold` | number | `0` to `5` | `0` | Extra seconds held on the final cut. |
