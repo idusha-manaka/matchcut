@@ -55,7 +55,7 @@ Want a direct link that opens straight into the video with zero editor UI? Click
 | **Paper Physics** | 4-octave ridged heightmap and directional lighting (`multiply` blend) so printed ink and marker highlights follow real creases. |
 | **Framing Modes** | **`macro`** (default close-up crop with natural edge overflow) and **`cutout`** (framed torn-paper sheet with custom edges and shadow). |
 | **Blur & Lens** | 9-pass **vertical directional streak blur** or **radial spotlight blur** that tracks your chosen keyword position, plus chromatic aberration and corner vignette. |
-| **Synced Audio** | Mechanical **Shutter**, soft **Paper**, a **Custom Sound Builder** (`sfxWave`, `sfxFreq`, `sfxDecay`, `sfxQ`), plus custom audio/music upload and a built-in **Try Sample MP3** that auto-mutes SFX and syncs video duration. |
+| **Synced Audio** | 11 frame-synced modes (`Snap`, `Flick`, `Reel`, `Eject`, `Pop`, `Keys`, `Tick`, `Sweep`, `Impact`, **Custom Sound Builder**, and `Mute`) routed through a soft dynamics limiter, plus custom audio/music upload and a built-in **Try Sample MP3** that auto-mutes SFX and syncs video duration. |
 | **Presets & UI** | 4 ready-made 1-click presets (`vintage`, `tiktok`, `soft`, `minimal`) with collapsible **Advanced Controls**. |
 | **URL API** | Configure presets, position, aspect ratio, duration (`1-60s`), speed (`1-30 FPS`), custom sound synth, sample audio, player mode, and auto-export straight from the URL. |
 | **Zero Uploads** | Runs 100% locally in your browser using HTML5 Canvas, Web Audio API, and `MediaRecorder`. No account or watermark. |
@@ -150,7 +150,7 @@ https://matchcut.idusha.com/api/matchcut.json
 | `vignette` | integer | `0` to `100` | `25` | Edge darkening vignette strength. |
 | `jitter` | boolean | `0` or `1` | `1` | Enables micro rotation and zoom jitter per cut. |
 | `jitterAmount` | integer | `0` to `100` | `50` | Intensity of per-frame jitter. |
-| `sound` | string | `shutter`, `paper`, `custom`, `mute` | `shutter` | Sound effect mode per frame cut (auto-mutes when sample/uploaded audio loads). |
+| `sound` | string | `shutter`, `paper`, `reel`, `eject`, `pop`, `keys`, `chime`, `sweep`, `impact`, `custom`, `mute` | `shutter` | Sound effect mode per frame cut (auto-mutes when sample/uploaded audio loads). |
 | `sfxWave` | string | `noise`, `triangle`, `square`, `sine` | `noise` | Waveform used when `sound=custom`. |
 | `sfxFreq` | integer | `400` to `4000` | `1900` | Center pitch/frequency in Hz for `sound=custom`. |
 | `sfxDecay` | integer | `5` to `120` | `18` | Envelope decay length in ms for `sound=custom`. |
