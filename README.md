@@ -293,6 +293,6 @@ https://matchcut.idusha.com/?keyword=Idusha%20Manaka&aspect=9:16&duration=6&auto
 
 <br />
 
-<sub>Paper match cut generator &middot; text match cut online &middot; newspaper text animation &middot; crumpled paper video maker &middot; kinetic typography MP4 export &middot; free video tool Sri Lanka</sub>
+<sub>newspaper text highlight video generator &middot; paper match cut effect online &middot; highlighter text animation maker &middot; paper text transition free no watermark &middot; make match cut text without after effects &middot; vox style text highlight generator &middot; tiktok paper text animation generator &middot; reels text highlight cut maker &middot; newspaper highlight effect online free &middot; paper video maker</sub>
 
 </div>
