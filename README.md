@@ -49,8 +49,9 @@ Want a direct link that opens straight into the video with zero editor UI? Click
 | **Paper Physics** | 4-octave ridged heightmap and directional lighting (`multiply` blend) so printed ink and marker highlights follow real creases. |
 | **Framing Modes** | **`macro`** (default close-up crop with natural edge overflow) and **`cutout`** (framed torn-paper sheet with custom edges and shadow). |
 | **Blur & Lens** | 9-pass **vertical directional streak blur** or **radial spotlight blur** that tracks your chosen keyword position, plus chromatic aberration and corner vignette. |
-| **Synced Audio** | Mechanical **Shutter** click or soft **Paper** flick per cut, plus custom audio/music upload and a built-in **Try Sample MP3** that auto-syncs video duration. |
-| **URL API** | Configure every control, position, aspect ratio, duration (`1-60s`), speed (`1-30 FPS`), sample audio, player mode, and auto-export straight from the URL. |
+| **Synced Audio** | Mechanical **Shutter**, soft **Paper**, a **Custom Sound Builder** (`sfxWave`, `sfxFreq`, `sfxDecay`, `sfxQ`), plus custom audio/music upload and a built-in **Try Sample MP3** that auto-mutes SFX and syncs video duration. |
+| **Presets & UI** | 4 ready-made 1-click presets (`vintage`, `tiktok`, `soft`, `minimal`) with collapsible **Advanced Controls**. |
+| **URL API** | Configure presets, position, aspect ratio, duration (`1-60s`), speed (`1-30 FPS`), custom sound synth, sample audio, player mode, and auto-export straight from the URL. |
 | **Zero Uploads** | Runs 100% locally in your browser using HTML5 Canvas, Web Audio API, and `MediaRecorder`. No account or watermark. |
 
 ---
@@ -91,6 +92,7 @@ https://matchcut.idusha.com/api/matchcut.json
 
 | Parameter | Type | Values / Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| `preset` | string | `vintage`, `tiktok`, `soft`, `minimal` | `vintage` | Applies a ready-made 1-click preset before any individual overrides. |
 | `keyword` | string | Max `60` chars (URL-encoded) | `Idusha Manaka` | Target word or phrase locked at the selected position. |
 | `position` | string | `top-left`, `top-center`, `top-right`, `middle-left`, `center`, `middle-right`, `bottom-left`, `bottom-center`, `bottom-right` | `center` | 3x3 anchor position for the keyword and focus mask (`pos` alias supported). |
 | `aspect` | string | `9:16`, `4:5`, `16:9`, `1:1` | `9:16` | Output resolution (`720x1280`, `720x900`, `1280x720`, `900x900`). |
@@ -121,7 +123,7 @@ https://matchcut.idusha.com/api/matchcut.json
 </details>
 
 <details>
-<summary><strong>Blur, Lens &amp; Audio Parameters (9 parameters)</strong></summary>
+<summary><strong>Blur, Lens &amp; Audio Parameters (13 parameters)</strong></summary>
 <br />
 
 | Parameter | Type | Values / Range | Default | Description |
@@ -132,7 +134,11 @@ https://matchcut.idusha.com/api/matchcut.json
 | `vignette` | integer | `0` to `100` | `25` | Edge darkening vignette strength. |
 | `jitter` | boolean | `0` or `1` | `1` | Enables micro rotation and zoom jitter per cut. |
 | `jitterAmount` | integer | `0` to `100` | `50` | Intensity of per-frame jitter. |
-| `sound` | string | `shutter`, `paper`, `mute` | `shutter` | Sound effect synthesized per frame cut. |
+| `sound` | string | `shutter`, `paper`, `custom`, `mute` | `shutter` | Sound effect mode per frame cut (auto-mutes when sample/uploaded audio loads). |
+| `sfxWave` | string | `noise`, `triangle`, `square`, `sine` | `noise` | Waveform used when `sound=custom`. |
+| `sfxFreq` | integer | `400` to `4000` | `1900` | Center pitch/frequency in Hz for `sound=custom`. |
+| `sfxDecay` | integer | `5` to `120` | `18` | Envelope decay length in ms for `sound=custom`. |
+| `sfxQ` | number | `0.5` to `10` | `2.0` | Filter sharpness / resonance Q for `sound=custom`. |
 | `volume` | integer | `0` to `100` | `70` | Audio volume percentage. |
 | `sampleAudio` | boolean | `0` or `1` | `0` | Loads `/audio/matchcut-sample.mp3` and auto-syncs video duration when `duration` is omitted. |
 
@@ -155,6 +161,12 @@ https://matchcut.idusha.com/api/matchcut.json
 ---
 
 ## Examples
+
+**Fast TikTok preset with custom synthesized sound (`preset=tiktok&sound=custom`):**
+
+```text
+https://matchcut.idusha.com/?preset=tiktok&keyword=Hello%20World&position=center&sound=custom&sfxWave=noise&sfxFreq=2400&sfxDecay=16&sfxQ=2.5&player=1
+```
 
 **Reels / TikTok (`9:16`) direct native video player with sample MP3 (`player=1&sampleAudio=1`):**
 
