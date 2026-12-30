@@ -45,7 +45,13 @@ Want a direct link that opens straight into the video with zero editor UI? Click
 
 | Category | What MatchCut Supports |
 | :--- | :--- |
-| **Keyword Lock** | Shifts the entire unified text block so your keyword stays fixed at any of the 9 anchor positions (`top-left` through `bottom-right`) on every cut. |
+| **Keyword Lock** | Shifts the entire unified text block so your keyword (up to `80` chars) stays fixed at any of the 9 anchor positions (`top-left` through `bottom-right`), with **Keep Phrase** or **Word by Word** stepping mode. |
+| **11 Page Themes** | `Broadsheet`, `Night Edition`, `Hardcover`, `Reference`, `Timeline`, `Editorial`, `Console`, `Field Notes`, `Web Index`, `Briefing`, `Thread Card`, or `Auto Cycle`. |
+| **34 Fonts** | Theme default plus 33 serif, sans, display, monospace, and handwriting typefaces loaded on demand. |
+| **Highlight Styles** | `Highlighter`, `Solid Block`, `Stroke Line`, `Border Frame`, and `Plain`, with 9 swatches plus a custom color picker. |
+| **Page Source** | Switch between **Generated Pages** or **My Images** (upload your own page screenshots to jump between them per cut). |
+| **Pacing & Hold** | `Constant`, `Accelerate`, or `Ease Off` pacing curves (`1-30 FPS`) plus `0-5s` final frame hold. |
+| **Export Formats** | **MP4 Video**, **WebM Video** (keeps transparency), **PNG Sequence (.ZIP)**, **Chroma Key MP4** (`#00FF00`), and **Animated GIF**, at `24`/`30 fps` and `720p`/`1080p`/`2K`/`4K`. |
 | **Paper Physics** | 4-octave ridged heightmap and directional lighting (`multiply` blend) so printed ink and marker highlights follow real creases. |
 | **Framing Modes** | **`macro`** (default close-up crop with natural edge overflow) and **`cutout`** (framed torn-paper sheet with custom edges and shadow). |
 | **Blur & Lens** | 9-pass **vertical directional streak blur** or **radial spotlight blur** that tracks your chosen keyword position, plus chromatic aberration and corner vignette. |
@@ -93,14 +99,24 @@ https://matchcut.idusha.com/api/matchcut.json
 | Parameter | Type | Values / Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `preset` | string | `vintage`, `tiktok`, `soft`, `minimal` | `vintage` | Applies a ready-made 1-click preset before any individual overrides. |
-| `keyword` | string | Max `60` chars (URL-encoded) | `Idusha Manaka` | Target word or phrase locked at the selected position. |
+| `keyword` | string | Max `80` chars (URL-encoded) | `Idusha Manaka` | Target word, phrase, or sentence locked at the selected position. |
+| `textMode` | string | `all`, `word` | `all` | Keep full phrase every cut or step word-by-word across the sentence. |
+| `textZoom` | integer | `40` to `200` | `100` | Scales how big the text appears inside the frame. |
+| `pageTheme` | string | `auto`, `broadsheet`, `night`, `hardcover`, `reference`, `timeline`, `editorial`, `console`, `notes`, `index`, `briefing`, `thread` | `auto` | Visual page theme or cycle across all 11 themes. |
+| `background` | string | `page`, `transparent` | `page` | Opaque page or transparent alpha background. |
+| `buildup` | string | `steady`, `speedup`, `slowdown` | `steady` | Pacing curve across cuts (Constant, Accelerate, Ease Off). |
+| `hold` | number | `0` to `5` | `0` | Extra seconds held on the final cut. |
+| `format` | string | `mp4`, `webm`, `png-zip`, `greenscreen`, `gif` | `mp4` | Output export format. |
+| `size` | string | `720p`, `1080p`, `2k`, `4k` | `1080p` | Output resolution preset. |
+| `exportFps` | integer | `24`, `30` | `30` | Video container frame rate. |
 | `position` | string | `top-left`, `top-center`, `top-right`, `middle-left`, `center`, `middle-right`, `bottom-left`, `bottom-center`, `bottom-right` | `center` | 3x3 anchor position for the keyword and focus mask (`pos` alias supported). |
 | `aspect` | string | `9:16`, `4:5`, `16:9`, `1:1` | `9:16` | Output resolution (`720x1280`, `720x900`, `1280x720`, `900x900`). |
 | `fps` | integer | `1` to `30` | `10` | Playback and export cut speed. |
 | `duration` | number | `1` to `60` | `4` | Exported video length in seconds (supports `0.1s` precision). |
 | `frame` | integer | `0` to `9999` | `0` | Starting frame seed index. |
 | `highlight` | string | 6-digit hex (no `#`) or `none` | `FDE047` | Highlighter marker color behind the keyword. |
-| `font` | string | `auto`, `serif`, `sans`, `mono` | `auto` | Typography mode across cuts. |
+| `highlightStyle` | string | `marker`, `box`, `underline`, `outline`, `none` | `marker` | Highlighter, Solid Block, Stroke Line, Border Frame, or Plain. |
+| `font` | string | 34 typeface IDs (`auto`, `serif`, `playfair`, `inter`, `poppins`, `bebas`, `jetbrains`, `caveat`, etc.) | `auto` | Typography across cuts (Theme Default + 33 curated fonts). |
 | `framing` | string | `macro`, `cutout` | `macro` | Close-up crop or framed torn-paper sheet. |
 
 <details>
